@@ -1,0 +1,15 @@
+{
+  "name": "hammerthis",
+  "displayName": "hammerthis.ai",
+  "version": "1.0.0",
+  "description": "Engineering simulation from your editor: build parts and loads in words, mesh and check them, solve structural, thermal, fluid-flow, mechanism, particle and fatigue analyses on hammerthis.ai cloud solvers, and read results with units.",
+  "author": { "name": "Konnect Dynamic LLC", "email": "hello@hammerthis.ai", "url": "https://hammerthis.ai/" },
+  "homepage": "https://hammerthis.ai/connect",
+  "repository": "https://github.com/konnectdynamic/hammerthis-cursor-plugin",
+  "license": "MIT",
+  "keywords": ["engineering", "simulation", "FEA", "finite element", "CFD", "thermal", "structural analysis", "fatigue", "crack growth", "multibody", "CAE", "mesh", "composites"],
+  "logo": "assets/logo.png",
+  "mcpServers": "mcp.json",
+  "skills": "skills",
+  "rules": "rules"
+}

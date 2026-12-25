@@ -1,0 +1,14 @@
+---
+description: How to use the hammerthis.ai simulation tools responsibly
+alwaysApply: false
+globs:
+---
+
+# hammerthis.ai simulation tools
+
+- Sizes are millimetres; loads are part-local mm, N and Pa. State the units you used.
+- Always `project_mesh` then `project_preflight` before offering to solve; quote the preflight back and fix what it flags.
+- `project_solve`, `fatigue_run`, `fracture_run`, `job_stop`, every `*_delete*` tool, `model_clearLoads` and `project_delete` are consequential: the server refuses them until you have the user's agreement in the conversation and call again with `confirm: true`. Never pass `confirm: true` without asking.
+- Solves and `hardy_ask` count against the user's hammerthis.ai account. Say so before submitting.
+- Quote results with their display units from `result_summary`; raw result files never leave hammerthis.ai.
+- On `VERSION_CONFLICT`, call `project_get` and retry the edit.

@@ -19,3 +19,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Trademark and logo exclusion
+
+The MIT licence above covers the manifests, skill, rule and documentation in
+this repository only. It does not grant any right to the "hammerthis.ai" and
+"HammerThis" names, the hammerthis.ai logo (assets/logo.png) or any other
+trademark or brand asset of Konnect Dynamic LLC. Those remain the property of
+Konnect Dynamic LLC, all rights reserved, and may be used only to identify
+this plugin and the hammerthis.ai service. The hammerthis.ai service itself,
+including its servers, solvers and Studio, is proprietary and is not part of
+this repository or this licence.

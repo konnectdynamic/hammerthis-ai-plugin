@@ -63,5 +63,7 @@ that account's usage.
 - Privacy: <https://hammerthis.ai/privacy> · Terms: <https://hammerthis.ai/terms>
 - Support: hello@hammerthis.ai
 
-The manifests in this repository are MIT licensed. hammerthis.ai itself is a proprietary
-service of Konnect Dynamic LLC.
+The manifests, skill, rule and documentation in this repository are MIT licensed. The
+hammerthis.ai and HammerThis names and the logo in `assets/` are trademarks of Konnect
+Dynamic LLC and are excluded from that licence (see LICENSE). hammerthis.ai itself is a
+proprietary service of Konnect Dynamic LLC.

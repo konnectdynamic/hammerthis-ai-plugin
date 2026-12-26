@@ -1,9 +1,19 @@
-# hammerthis.ai for Cursor
+# hammerthis.ai MCP server
 
-Engineering simulation from your editor. This plugin connects Cursor (Grok Build) to
-your [hammerthis.ai](https://hammerthis.ai) account through the hammerthis.ai MCP
-connector: describe a model in words and have it built, meshed, checked and solved on
-hammerthis.ai cloud solvers, then read the results back with units.
+Engineering simulation from any MCP client. The hammerthis.ai MCP server connects your AI
+(Cursor, Claude Code, Claude Desktop, claude.ai, VS Code, ChatGPT and others) to your
+[hammerthis.ai](https://hammerthis.ai) account: describe a model in words and have it built,
+meshed, checked and solved on hammerthis.ai cloud solvers, then read the results back with units.
+
+- Endpoint: `https://mcp.hammerthis.ai/mcp` (Streamable HTTP)
+- Sign-in: OAuth 2.1 with PKCE and dynamic client registration. No key to paste. An API key from
+  **Account → Integrations → API keys** works too, sent as `Authorization: Bearer htk_…`.
+- Official MCP Registry entry: `ai.hammerthis/hammerthis`
+- Docs and walkthrough video: <https://hammerthis.ai/connect>
+
+This repository also holds the Cursor plugin (skill, rule and manifests) described at the end.
+
+## Cursor
 
 **One-click install:** [Add hammerthis.ai to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=hammerthis&config=eyJ1cmwiOiJodHRwczovL21jcC5oYW1tZXJ0aGlzLmFpL21jcCJ9)
 
@@ -17,10 +27,46 @@ Or add the server by hand to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a pr
 }
 ```
 
-Cursor signs you in with OAuth (PKCE, dynamic client registration) the first time a tool is
-used. No key to paste. Disconnect any time in the hammerthis.ai desktop under
-**Account → Integrations → Connected apps**. An API key from the same page works too:
-`"headers": { "Authorization": "Bearer htk_…" }`.
+Cursor signs you in with OAuth the first time a tool is used.
+
+## Claude Code
+
+```bash
+claude mcp add --transport http hammerthis https://mcp.hammerthis.ai/mcp
+```
+
+Then run `/mcp` inside Claude Code and choose **Authenticate** for hammerthis. To use an API key
+instead, add `--header "Authorization: Bearer htk_…"`.
+
+## Claude Desktop and claude.ai
+
+Settings → Connectors → **Add custom connector**, URL `https://mcp.hammerthis.ai/mcp`, then
+**Connect**. Your browser opens the hammerthis.ai consent screen; approve the listed permissions.
+hammerthis.ai is also listed in the Anthropic connector directory.
+
+## VS Code (GitHub Copilot)
+
+Add to `.vscode/mcp.json` (or the user-level `mcp.json`):
+
+```json
+{
+  "servers": {
+    "hammerthis": { "type": "http", "url": "https://mcp.hammerthis.ai/mcp" }
+  }
+}
+```
+
+VS Code starts the OAuth sign-in when the server is first used.
+
+## Any other MCP client
+
+Use the endpoint above with Streamable HTTP. OAuth metadata is served at
+`https://mcp.hammerthis.ai/.well-known/oauth-authorization-server` and the protected-resource
+document at `/.well-known/oauth-protected-resource`. Clients that cannot do OAuth can send an API
+key as a bearer header.
+
+Disconnect any client at any time in the hammerthis.ai desktop under
+**Account → Integrations → Connected apps**.
 
 ## What the tools do
 
@@ -45,7 +91,7 @@ by the server until you have agreed in the conversation (it is then called again
 `confirm: true`). Raw result files never leave hammerthis.ai; the editor sees summaries and
 rendered images only. All 55 tools carry `readOnlyHint` / `destructiveHint` annotations.
 
-## Contents of this plugin
+## Contents of this repository (the Cursor plugin)
 
 | Path | What |
 | --- | --- |
